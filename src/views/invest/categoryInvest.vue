@@ -12,8 +12,11 @@ import {
 } from '@/components/ui/alert-dialog'
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+const date = new Date()
+const year = date.getFullYear()
+const month = date.getMonth()
 
-import { reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import router from '@/router'
 import { convertDate } from '@/func/date'
 import { storeToRefs } from 'pinia'
@@ -25,6 +28,11 @@ const { invest } = storeToRefs(useStateStore())
 const state = reactive({
   name: '',
 })
+const open = ref(false)
+const openModal = () => {
+  open.value = true
+  router.push('/invest')
+}
 
 const update = (id) => {
   api
@@ -41,12 +49,13 @@ const update = (id) => {
         }
       })
     })
+  open.value = false
 }
 
 onMounted(() => {
   api
     .getAxios({
-      url: 'categoryInvest/getAll',
+      url: `categoryInvest/getAll?year=${year}&month=${month}`,
     })
     .then((res) => {
       invest.value = [...res.data]
@@ -61,8 +70,8 @@ onMounted(() => {
       class="mb-6 p-2 flex justify-between items-center rounded-lg bg-slate-800"
     >
       <div
-        class="flex items-center gap-5 cursor-pointer"
         @click="router.push(`/invest/${item._id}`)"
+        class="flex items-center gap-5 cursor-pointer"
       >
         <div class="w-10 h-10 bg-white/20 rounded-xl flex justify-center items-center">
           <i class="fa-solid fa-money-bill-transfer text-xl text-green-400"></i>
@@ -70,12 +79,12 @@ onMounted(() => {
         <div>
           <div class="text-md font-light capitalize text-white">{{ item.name }}</div>
           <div class="pt-1 font-medium text-green-400">
-            + {{ item.amount.toLocaleString() }}
+            +{{ item.monthAmount.toLocaleString() }}
             <span class="text-white text-xs font-light">so'm</span>
           </div>
         </div>
       </div>
-      <div @click="router.push(`/invest/${item._id}`)" class="text-sm text-[#bec3c8]">
+      <div class="text-sm text-[#bec3c8]">
         {{ convertDate(item.createdAt) }}
       </div>
       <div>

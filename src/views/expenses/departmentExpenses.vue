@@ -12,6 +12,10 @@ import {
 } from '@/components/ui/alert-dialog'
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+const date = new Date()
+const year = date.getFullYear()
+const month = date.getMonth()
+
 
 import { reactive, onMounted } from 'vue'
 import router from '@/router'
@@ -21,6 +25,7 @@ import { useApiStore } from '@/stores/api/api'
 import { useStateStore } from '@/stores/state'
 const api = useApiStore()
 const { user, departmentExpenses } = storeToRefs(useStateStore())
+
 
 const state = reactive({
   name: '',
@@ -49,7 +54,7 @@ const update = (id) => {
 onMounted(() => {
   api
     .getAxios({
-      url: 'departmentExpenses/getAll',
+      url: `departmentExpenses/getAll?year=${year}&month=${month}`,
     })
     .then((res) => {
       departmentExpenses.value = [...res.data]
@@ -73,7 +78,7 @@ onMounted(() => {
         <div>
           <div class="text-md font-light capitalize text-white">{{ item.name }}</div>
           <div class="pt-1 font-medium text-yellow-400">
-            - {{ item.amount.toLocaleString() }}
+            - {{ item.monthAmount.toLocaleString() }}
             <span class="text-white text-xs font-light">so'm</span>
           </div>
         </div>

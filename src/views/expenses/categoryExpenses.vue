@@ -12,6 +12,11 @@ import {
 } from '@/components/ui/alert-dialog'
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+const date = new Date()
+const year = date.getFullYear()
+const month = date.getMonth()
+
+
 
 import { reactive, onMounted } from 'vue'
 import router from '@/router'
@@ -52,10 +57,11 @@ const update = (id) => {
 onMounted(() => {
   api
     .getAxios({
-      url: `categoryExpenses/getAll/${departmentId}`,
+      url: `categoryExpenses/getAll/${departmentId}?year=${year}&month=${month}`,
     })
     .then((res) => {
       categoryExpenses.value = [...res.data]
+      console.log(res.data);
     })
 })
 </script>
@@ -76,7 +82,7 @@ onMounted(() => {
         <div>
           <div class="text-md font-light capitalize text-white">{{ item.name }}</div>
           <div class="pt-1 font-medium text-yellow-400">
-            - {{ item.amount.toLocaleString() }}
+            - {{ item.monthAmount.toLocaleString() }}
             <span class="text-white text-xs font-light">so'm</span>
           </div>
         </div>
