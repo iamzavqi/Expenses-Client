@@ -12,8 +12,17 @@ import {
 } from '@/components/ui/alert-dialog'
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 
-import { reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { convertDate } from '@/func/date'
 import { storeToRefs } from 'pinia'
@@ -33,11 +42,15 @@ const state = reactive({
   pictures: [],
   amount: '',
 })
+const stateImage = ref('')
+
 const parse = (data) => {
   state.title = data.title
   state.body = data.body
   state.amount = data.pay.amount
 }
+
+const showImg = (val) => (stateImage.value = val)
 
 const update = (id) => {
   api
@@ -57,13 +70,11 @@ const update = (id) => {
   state.amount = ''
   state.text = ''
 }
-
 const deleteItem = (id) => {
   api.deleteAxios({ url: `expenses/${id}` }).then((res) => {
     expenses.value = expenses.value.filter((e) => e._id !== res.data._id)
   })
 }
-
 onMounted(() => {
   api
     .getAxios({
@@ -83,16 +94,43 @@ onMounted(() => {
       class="mb-6 p-2 flex justify-between items-center rounded-lg bg-slate-800"
     >
       <div class="flex items-center gap-5 cursor-pointer">
-        <div
-          v-if="item.picture.length > 0"
-          class="w-10 h-10 rounded-xl flex justify-center items-center overflow-hidden"
-        >
-          <img
-            class="w-full h-full object-cover"
-            :src="`${urlImg}/${item.picture[0]}`"
-            alt="image"
-          />
-        </div>
+        <Dialog v-if="item.picture.length > 0">
+          <DialogTrigger>
+            <div
+              @click="showImg(`${urlImg}/static/${item.picture[0]}`)"
+              class="w-10 h-10 rounded-xl flex justify-center items-center overflow-hidden"
+            >
+              <img
+                class="w-full h-full object-cover"
+                :src="`${urlImg}/static/${item.picture[0]}`"
+                alt="image"
+              /></div
+          ></DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{{ item.title }}</DialogTitle>
+              <DialogDescription>
+                {{ item.body }}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <div class="w-full">
+                <div class="pb-2 flex gap-3">
+                  <img
+                    v-for="elem in item.picture"
+                    @click="showImg(`${urlImg}/static/${elem}`)"
+                    class="w-15 h-15 object-cover rounded-xl"
+                    :src="`${urlImg}/static/${elem}`"
+                    alt="image"
+                  />
+                </div>
+                <div class="w-full flex justify-center">
+                  <img class="rounded-lg sm:w-[400px]" :src="stateImage" alt="" />
+                </div>
+              </div>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
         <div v-else class="w-10 h-10 bg-white/20 rounded-xl flex justify-center items-center">
           <i class="fa-solid fa-tags text-2xl text-sky-400"></i>
         </div>

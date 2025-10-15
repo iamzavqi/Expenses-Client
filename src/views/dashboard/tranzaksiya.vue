@@ -1,5 +1,16 @@
 <script setup>
-import { onMounted } from 'vue'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+
+
+import { ref, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { convertDate } from '@/func/date'
 import { useApiStore } from '@/stores/api/api'
@@ -8,6 +19,10 @@ import { useStateStore } from '@/stores/state'
 const api = useApiStore()
 const { urlImg } = storeToRefs(useUrlStore())
 const { expenses } = storeToRefs(useStateStore())
+
+
+const stateImage = ref('')
+const showImg = (val) => (stateImage.value = val)
 
 
 
@@ -28,14 +43,44 @@ onMounted(() => {
       v-for="item in expenses"
       class="mb-6 p-2 flex justify-between items-center rounded-lg bg-slate-800"
     >
-      <div class="flex items-center gap-5">
-        <div
-          v-if="item.picture.length > 0"
-          class="w-10 h-10 rounded-xl flex justify-center items-center overflow-hidden"
-        >
-          <img class="w-full h-full object-cover" :src="`${urlImg}/${item.picture[0]}`" alt="image" />
-        </div>
-        
+      <div class="flex items-center gap-5 cursor-pointer">
+        <Dialog v-if="item.picture.length > 0">
+          <DialogTrigger>
+            <div
+              @click="showImg(`${urlImg}/static/${item.picture[0]}`)"
+              class="w-10 h-10 rounded-xl flex justify-center items-center overflow-hidden"
+            >
+              <img
+                class="w-full h-full object-cover"
+                :src="`${urlImg}/static/${item.picture[0]}`"
+                alt="image"
+              /></div
+          ></DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{{ item.title }}</DialogTitle>
+              <DialogDescription>
+                {{ item.body }}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <div class="w-full">
+                <div class="pb-2 flex gap-3">
+                  <img
+                    v-for="elem in item.picture"
+                    @click="showImg(`${urlImg}/static/${elem}`)"
+                    class="w-15 h-15 object-cover rounded-xl"
+                    :src="`${urlImg}/static/${elem}`"
+                    alt="image"
+                  />
+                </div>
+                <div class="w-full flex justify-center">
+                  <img class="rounded-lg sm:w-[400px]" :src="stateImage" alt="" />
+                </div>
+              </div>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
         <div v-else class="w-10 h-10 bg-white/20 rounded-xl flex justify-center items-center">
           <i class="fa-solid fa-tags text-2xl text-sky-400"></i>
         </div>
