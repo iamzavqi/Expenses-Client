@@ -35,17 +35,17 @@ const router = createRouter({
         },
         {
           path: '/invest/:id',
-          component: () => import('../views/invest/oneInvest.vue'),
+          component: () => import('../views/invest/addInvest.vue'),
           meta: { secure: true, admin: true },
         },
         {
-          path: '/expenses/:departmentId/:name',
-          component: () => import('../views/expenses/oneDepartmentExpenses.vue'),
+          path: '/expenses/department/:departmentId/:name',
+          component: () => import('../views/expenses/department.vue'),
           meta: { secure: true },
         },
         {
-          path: '/oneCategoryExpenses/:categoryId/:name',
-          component: () => import('../views/expenses/oneCategoryExpenses.vue'),
+          path: '/expenses/category/:categoryId/:name',
+          component: () => import('../views/expenses/category.vue'),
           meta: { secure: true },
         },
         {

@@ -74,7 +74,7 @@ onMounted(() => {
     >
       <div
         class="flex items-center gap-5 cursor-pointer"
-        @click="router.push(`/oneCategoryExpenses/${item._id}/${item.name}`)"
+        @click="router.push(`/expenses/category/${item._id}/${item.name}`)"
       >
         <div class="w-10 h-10 bg-white/20 rounded-xl flex justify-center items-center">
           <i class="fa-solid fa-coins text-xl text-yellow-400"></i>
@@ -88,7 +88,7 @@ onMounted(() => {
         </div>
       </div>
       <div
-        @click="router.push(`/oneCategoryExpenses/${item._id}/${item.name}`)"
+        @click="router.push(`/expenses/category/${item._id}/${item.name}`)"
         class="text-sm text-[#bec3c8]"
       >
         {{ convertDate(item.createdAt) }}

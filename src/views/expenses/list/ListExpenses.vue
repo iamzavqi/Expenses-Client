@@ -21,6 +21,8 @@ import {
   DialogFooter,
   DialogTrigger,
 } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import { Spinner } from '@/components/ui/spinner'
 
 import { ref, reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
@@ -29,13 +31,15 @@ import { storeToRefs } from 'pinia'
 import { useApiStore } from '@/stores/api/api'
 import { useUrlStore } from '@/stores/api/url'
 import { useStateStore } from '@/stores/state'
-
 const { categoryId } = useRoute().params
 
 const api = useApiStore()
 const { user, expenses } = storeToRefs(useStateStore())
 const { urlImg } = storeToRefs(useUrlStore())
 
+const limit = ref(5)
+const loading = ref(false)
+const finished = ref(false)
 const state = reactive({
   title: '',
   body: '',
@@ -51,7 +55,6 @@ const parse = (data) => {
 }
 
 const showImg = (val) => (stateImage.value = val)
-
 const update = (id) => {
   api
     .patchAxios({
@@ -75,10 +78,24 @@ const deleteItem = (id) => {
     expenses.value = expenses.value.filter((e) => e._id !== res.data._id)
   })
 }
+
+const moreExpenses = () => {
+  loading.value = true
+  limit.value += 5
+  api
+    .getAxios({
+      url: `expenses/getByCategory/${categoryId}?limit=${limit.value}`,
+    })
+    .then((res) => {
+      expenses.value = [...res.data]
+      loading.value = false
+      finished.value = limit.value > expenses.value.length
+    })
+}
 onMounted(() => {
   api
     .getAxios({
-      url: `expenses/getByCategory/${categoryId}`,
+      url: `expenses/getByCategory/${categoryId}?limit=${limit.value}`,
     })
     .then((res) => {
       expenses.value = [...res.data]
@@ -215,6 +232,18 @@ onMounted(() => {
           </AlertDialogContent>
         </AlertDialog>
       </div>
+    </div>
+    <div class="mb-5 text-center">
+      <Button v-if="finished" class="bg-pink-500 hover:bg-pink-400 cursor-pointer"> tugadi </Button>
+      <Button
+        v-else
+        @click="moreExpenses()"
+        :disabled="loading"
+        class="bg-violet-500 hover:bg-violet-400 cursor-pointer"
+      >
+        <Spinner v-if="loading" />
+        yana
+      </Button>
     </div>
   </div>
 </template>

@@ -13,7 +13,7 @@ import {
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import DepartmentExpenses from '@/views/expenses/departmentExpenses.vue'
+import ListDepartment from '@/views/expenses/list/ListDepartment.vue'
 
 import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
@@ -81,7 +81,7 @@ const add = () => {
       </AlertDialog>
     </div>
   </div>
-  <DepartmentExpenses />
+  <ListDepartment />
 </template>
 
 <style></style>

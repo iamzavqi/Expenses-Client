@@ -14,13 +14,13 @@ import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/for
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import ListExpenses from './list/ListExpenses.vue'
 
 import { reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useApiStore } from '@/stores/api/api'
 import { useStateStore } from '@/stores/state'
-import TranzaksiyaExpenses from './tranzaksiyaExpenses.vue'
 const api = useApiStore()
 const { expenses } = storeToRefs(useStateStore())
 
@@ -152,7 +152,7 @@ const add = () => {
       </AlertDialog>
     </div>
   </div>
-  <TranzaksiyaExpenses />
+  <ListExpenses />
 </template>
 
 <style></style>

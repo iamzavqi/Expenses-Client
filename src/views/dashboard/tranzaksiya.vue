@@ -8,7 +8,8 @@ import {
   DialogFooter,
   DialogTrigger,
 } from '@/components/ui/dialog'
-
+import { Button } from '@/components/ui/button'
+import { Spinner } from '@/components/ui/spinner'
 
 import { ref, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
@@ -20,16 +21,28 @@ const api = useApiStore()
 const { urlImg } = storeToRefs(useUrlStore())
 const { expenses } = storeToRefs(useStateStore())
 
-
+const limit = ref(5)
+const loading = ref(false)
+const finished = ref(false)
 const stateImage = ref('')
 const showImg = (val) => (stateImage.value = val)
 
-
+const moreExpenses = ()=> {
+  loading.value = true
+  limit.value += 5
+  api.getAxios({
+    url: `expenses/getAll?limit=${limit.value}`
+  }).then(res => {
+    expenses.value = [...res.data]
+    loading.value = false
+    finished.value = limit.value > expenses.value.length
+  })
+}
 
 onMounted(() => {
   api
     .getAxios({
-      url: 'expenses/getAll',
+      url: `expenses/getAll?limit=${limit.value}`,
     })
     .then((res) => {
       expenses.value = [...res.data]
@@ -93,6 +106,15 @@ onMounted(() => {
         </div>
       </div>
       <div class="text-sm text-[#bec3c8]">{{ convertDate(item.createdAt) }}</div>
+    </div>
+    <div class="mb-5 text-center">
+      <Button v-if="finished" class="bg-pink-500 hover:bg-pink-400 cursor-pointer">
+        tugadi
+      </Button>
+      <Button v-else @click="moreExpenses()" :disabled="loading" class="bg-violet-500 hover:bg-violet-400 cursor-pointer">
+        <Spinner v-if="loading"/>
+        yana
+      </Button>
     </div>
   </div>
 </template>

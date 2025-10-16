@@ -13,50 +13,41 @@ import {
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import TranzaksiyaInvest from './tranzaksiyaInvest.vue'
+import ListCategory from './list/ListCategory.vue'
 
-import { ref, onMounted } from 'vue'
+
+import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useApiStore } from '@/stores/api/api'
 import { useStateStore } from '@/stores/state'
 const api = useApiStore()
-const { oneInvest } = storeToRefs(useStateStore())
+const { categoryExpenses } = storeToRefs(useStateStore())
 
-const { id } = useRoute().params
-const name = ref('')
-const state = ref({})
+const state = ref({
+  name: '',
+})
+const { departmentId, name } = useRoute().params
 
 const cancel = () => {
-  state.value.amount = ''
-  state.value.text = ''
+  state.value.name = ''
 }
 const add = () => {
   api
     .postAxios({
-      url: `invest/create/${id}`,
-      data: { ...state.value },
+      url: `categoryExpenses/create/${departmentId}`,
+      data: state.value,
     })
     .then((res) => {
-      oneInvest.value = [res.data.pay, ...oneInvest.value]
+      categoryExpenses.value = [...categoryExpenses.value, res.data]
     })
-  state.value.amount = ''
-  state.value.text = ''
+  state.value.name = ''
 }
-onMounted(() => {
-  api
-    .getAxios({
-      url: `categoryInvest/getOne/${id}`,
-    })
-    .then((res) => {
-      name.value = res.data.name
-    })
-})
 </script>
 
 <template>
   <div class="p-4 text-xl font-medium flex justify-between items-center text-white">
-    <div class="capitalize text-white">{{ name }}</div>
+    <div class="text-white">{{ name }}, kategoriyasi</div>
     <div>
       <AlertDialog>
         <AlertDialogTrigger>
@@ -64,24 +55,18 @@ onMounted(() => {
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Investitsiya qilish</AlertDialogTitle>
+            <AlertDialogTitle>Kategoriya</AlertDialogTitle>
             <AlertDialogDescription>
-              <FormField name="price">
-                <FormItem class="mt-5">
-                  <FormLabel>Necha pul</FormLabel>
-                  <FormControl>
-                    <Input type="number" autocomplete="off" v-model="state.amount" />
-                  </FormControl>
-                </FormItem>
-              </FormField>
-              <FormField name="price">
-                <FormItem class="mt-5">
-                  <FormLabel>Ma'lumot</FormLabel>
-                  <FormControl>
-                    <Input type="text" autocomplete="off" v-model="state.text" />
-                  </FormControl>
-                </FormItem>
-              </FormField>
+             
+                <FormField name="price">
+                  <FormItem class="mt-5">
+                    <FormLabel>Nom kiriting</FormLabel>
+                    <FormControl>
+                      <Input type="text" autocomplete="off" v-model="state.name" />
+                    </FormControl>
+                  </FormItem>
+                </FormField>
+         
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -92,7 +77,7 @@ onMounted(() => {
             >
             <AlertDialogAction
               class="cursor-pointer"
-              :disabled="state.amount && state.text ? false : true"
+              :disabled="state.name ? false : true"
               @click="add"
               >Davom etish</AlertDialogAction
             >
@@ -101,7 +86,7 @@ onMounted(() => {
       </AlertDialog>
     </div>
   </div>
-  <TranzaksiyaInvest />
+  <ListCategory />
 </template>
 
 <style></style>

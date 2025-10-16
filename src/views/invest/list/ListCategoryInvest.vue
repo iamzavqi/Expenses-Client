@@ -16,7 +16,6 @@ const date = new Date()
 const year = date.getFullYear()
 const month = date.getMonth()
 
-
 import { reactive, onMounted } from 'vue'
 import router from '@/router'
 import { convertDate } from '@/func/date'
@@ -24,26 +23,22 @@ import { storeToRefs } from 'pinia'
 import { useApiStore } from '@/stores/api/api'
 import { useStateStore } from '@/stores/state'
 const api = useApiStore()
-const { user, departmentExpenses } = storeToRefs(useStateStore())
-
+const { invest } = storeToRefs(useStateStore())
 
 const state = reactive({
   name: '',
 })
-const parse = (name) => {
-  state.name = name
-}
 
 const update = (id) => {
   api
     .patchAxios({
-      url: `departmentExpenses/${id}`,
+      url: `categoryInvest/${id}`,
       data: state,
     })
     .then((res) => {
-      departmentExpenses.value = departmentExpenses.value.map((e) => {
+      invest.value = invest.value.map((e) => {
         if (e._id == res.data._id) {
-          return res.data
+          return {...e, name: res.data.name}
         } else {
           return e
         }
@@ -54,52 +49,49 @@ const update = (id) => {
 onMounted(() => {
   api
     .getAxios({
-      url: `departmentExpenses/getAll?year=${year}&month=${month}`,
+      url: `categoryInvest/getAll?year=${year}&month=${month}`,
     })
     .then((res) => {
-      departmentExpenses.value = [...res.data]
+      invest.value = [...res.data]
     })
 })
 </script>
 
 <template>
-  <div v-if="Array.isArray(departmentExpenses) && departmentExpenses.length > 0" class="pt-5">
+  <div v-if="Array.isArray(invest) && invest.length > 0" class="pt-5">
     <div
-      v-for="item in departmentExpenses"
+      v-for="item in invest"
       class="mb-6 p-2 flex justify-between items-center rounded-lg bg-slate-800"
     >
       <div
+        @click="router.push(`/invest/${item._id}`)"
         class="flex items-center gap-5 cursor-pointer"
-        @click="router.push(`/expenses/${item._id}/${item.name}`)"
       >
         <div class="w-10 h-10 bg-white/20 rounded-xl flex justify-center items-center">
-          <i class="fa-solid fa-link text-xl text-yellow-400"></i>
+          <i class="fa-solid fa-money-bill-transfer text-xl text-green-400"></i>
         </div>
         <div>
           <div class="text-md font-light capitalize text-white">{{ item.name }}</div>
-          <div class="pt-1 font-medium text-yellow-400">
-            - {{ item.monthAmount.toLocaleString() }}
+          <div class="pt-1 font-medium text-green-400">
+            +{{ item.monthAmount.toLocaleString() }}
             <span class="text-white text-xs font-light">so'm</span>
           </div>
         </div>
       </div>
-      <div
-        @click="router.push(`/expenses/${item._id}/${item.name}`)"
-        class="text-sm text-[#bec3c8]"
-      >
+      <div class="text-sm text-[#bec3c8]">
         {{ convertDate(item.createdAt) }}
       </div>
-      <div v-if="user.role === 'admin'">
+      <div>
         <AlertDialog>
           <AlertDialogTrigger>
             <i
-              @click="parse(item.name)"
+              @click="state.name = item.name"
               class="fa-solid fa-pen-to-square text-xl text-white cursor-pointer"
             ></i>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Xarajat bo'lim nomi, yangilash</AlertDialogTitle>
+              <AlertDialogTitle>Investitsiya, yangilash</AlertDialogTitle>
               <AlertDialogDescription>
                 <FormField name="price">
                   <FormItem class="mt-5">
