@@ -20,7 +20,6 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import Button from '@/components/ui/button/Button.vue'
 import { convertDate } from '@/func/date'
 
 import { ref, onMounted } from 'vue'
@@ -48,7 +47,6 @@ onMounted(() => {
       url: 'rentwithdraw/getAll',
     })
     .then((res) => {
-      console.log(res.data)
       state.value = [...res.data]
     })
 })
