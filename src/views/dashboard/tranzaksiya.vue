@@ -52,6 +52,7 @@ onMounted(() => {
 
 <template>
   <div v-if="Array.isArray(expenses) && expenses.length > 0" class="pt-5">
+    <div class="pb-2 font-light">Oxirgi tranzaksiyalar</div>
     <div
       v-for="item in expenses"
       class="mb-6 p-2 flex justify-between items-center rounded-lg bg-slate-800"

@@ -37,6 +37,7 @@ const add = () => {
       data: state.value,
     })
     .then((res) => {
+      console.log(res.data);
       invest.value = [...invest.value, res.data]
     })
   state.value.name = ''

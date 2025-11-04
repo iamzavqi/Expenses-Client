@@ -36,7 +36,7 @@ const add = () => {
   }
   api
     .getAxios({
-      url: `report/choose-date?year=${state.date.year}&month=${state.date.month}&day=${state.date.day}`,
+      url: `report/invest-balans?year=${state.date.year}&month=${state.date.month}&day=${state.date.day}`,
     })
     .then((res) => {
       balans.value.amount = res.data

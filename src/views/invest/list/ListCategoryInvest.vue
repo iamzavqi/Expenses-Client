@@ -72,7 +72,7 @@ onMounted(() => {
         </div>
         <div>
           <div class="text-md font-light capitalize text-white">{{ item.name }}</div>
-          <div class="pt-1 font-medium text-green-400">
+          <div v-if="item.monthAmount >= 0" class="pt-1 font-medium text-green-400">
             +{{ item.monthAmount.toLocaleString() }}
             <span class="text-white text-xs font-light">so'm</span>
           </div>

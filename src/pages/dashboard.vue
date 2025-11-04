@@ -3,6 +3,7 @@ import Hero from '@/components/layout/hero.vue';
 import Balans from '@/views/dashboard/balans.vue'
 import DashMain from '@/views/dashboard/dashMain.vue'
 import Tranzaksiya from '@/views/dashboard/tranzaksiya.vue';
+import ExpensesMontly from '@/views/dashboard/expensesMontly.vue';
 </script>
 
 <template>
@@ -13,6 +14,7 @@ import Tranzaksiya from '@/views/dashboard/tranzaksiya.vue';
     </div>
     <!-- body -->
     <DashMain />
+    <ExpensesMontly />
     <Tranzaksiya />
   </div>
 </template>
