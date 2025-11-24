@@ -5,6 +5,7 @@ import { Calendar } from '@/components/ui/calendar'
 
 import { ref, reactive, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
+import router from '@/router'
 import { useApiStore } from '@/stores/api/api'
 import { useStateStore } from '@/stores/state'
 const api = useApiStore()
@@ -93,7 +94,9 @@ onMounted(() => {
         <span class="text-sm font-light">Sentabrdagi chiqim 0 so'm</span>
       </div>
     </div>
+
     <div>
+      <i @click="router.push('/divident')" class="fa-solid fa-money-check-dollar pr-10 text-2xl"></i>
       <Popover v-model:open="open">
         <PopoverTrigger>
           <div><i class="fa-solid fa-ellipsis-vertical text-2xl"></i></div>

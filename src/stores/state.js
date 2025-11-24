@@ -11,6 +11,7 @@ export const useStateStore = defineStore('state', () => {
   const invest = ref([])
   const oneInvest = ref([])
   const ListRentPayment = ref([])
+  const dividentList = ref([])
 
-  return { user, balans, expenses, departmentExpenses, categoryExpenses, invest, oneInvest, ListRentPayment, expensesMonthly }
+  return { user, balans, expenses, departmentExpenses, categoryExpenses, invest, oneInvest, ListRentPayment, expensesMonthly, dividentList }
 })

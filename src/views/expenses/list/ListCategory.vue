@@ -61,7 +61,6 @@ onMounted(() => {
     })
     .then((res) => {
       categoryExpenses.value = [...res.data]
-      console.log(res.data);
     })
 })
 </script>

@@ -34,6 +34,12 @@ const router = createRouter({
           meta: { secure: true },
         },
         {
+          path: '/divident',
+          name: 'divident',
+          component: () => import('../pages/divident.vue'),
+          meta: { secure: true },
+        },
+        {
           path: '/invest/:id',
           component: () => import('../views/invest/addInvest.vue'),
           meta: { secure: true, admin: true },
