@@ -31,9 +31,7 @@ const { expensesMonthly } = storeToRefs(useStateStore())
 
 <template>
   <Table>
-    <TableCaption class="text-white/70"
-      >Shu oyda bo'lgan xarajatlar</TableCaption
-    >
+    <TableCaption class="text-white/70">Shu oyda bo'lgan xarajatlar</TableCaption>
     <TableHeader>
       <TableRow class="hover:bg-white/0">
         <TableHead class="text-white"> Necha pul </TableHead>
@@ -58,11 +56,39 @@ const { expensesMonthly } = storeToRefs(useStateStore())
                 >{{ item.department }}</span
               >
             </PopoverTrigger>
-            <PopoverContent class="w-90 bg-black/40 text-white backdrop-blur border-white/30">
+            <PopoverContent class="w-90 bg-black/40 text-white backdrop-blur border-0">
               <div v-if="Array.isArray(item.categories) && item.categories.length > 0">
                 <div v-for="elem in item.categories" class="py-2">
-                  <span class="pr-3 capitalize">{{ elem.category }}:</span>
-                  <span>{{ elem.total.toLocaleString() }} so'm</span>
+                  <Popover>
+                    <PopoverTrigger>
+                      <span class="pr-3 capitalize">{{ elem.category }}:</span>
+                      <span>{{ elem.total.toLocaleString() }} so'm</span>
+                    </PopoverTrigger>
+                    <PopoverContent class="w-120 bg-black/50 text-white backdrop-blur border-0">
+                      <div class="pb-5 text-center uppercase">{{ elem.category }}</div>
+                      <Table>
+                        <TableCaption class="text-white/70"
+                          >Shu kategoriyada bo'lgan xarajatlar</TableCaption
+                        >
+                        <TableHeader>
+                          <TableRow class="hover:bg-white/0">
+                            <TableHead class="text-white">Nomi</TableHead>
+                            <TableHead class="text-white text-right">Necha pul</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody v-if="Array.isArray(elem.history) && elem.history.length > 0">
+                          <TableRow v-for="el in elem.history" class="hover:bg-white/10 border-b-white/40">
+                            <TableCell>
+                              <span>{{ el.title }}</span>
+                            </TableCell>
+                            <TableCell class="text-right">
+                              <span>{{ el.pay.amount.toLocaleString() }}</span>
+                            </TableCell>
+                          </TableRow>
+                        </TableBody>
+                      </Table>
+                    </PopoverContent>
+                  </Popover>
                 </div>
               </div>
             </PopoverContent>

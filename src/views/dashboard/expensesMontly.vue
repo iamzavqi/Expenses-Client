@@ -54,6 +54,7 @@ const add = () => {
     })
     .then((res) => {
       expensesMonthly.value = { ...res.data }
+      console.log(res.data);
       loading.value = false
       for (let el of expensesMonthly.value.result) {
         state.amount += el.total
