@@ -69,6 +69,20 @@ onMounted(() => {
 <template>
   <div class="pt-8 pb-2 text-xl">Oylik hisobotni olish</div>
   <div class="mb-5 flex gap-10">
+    <!-- <div class="w-50">
+      <Select v-model="state.category">
+        <SelectTrigger class="w-full">
+          <SelectValue placeholder="Kategoriyani tanlang" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Kategoriyalar</SelectLabel>
+            <SelectItem value="expenses">Xarajatlar</SelectItem>
+            <SelectItem value="invests">Sarmoyalar</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </div> -->
     <div class="w-50">
       <Select v-model="state.month">
         <SelectTrigger class="w-full">

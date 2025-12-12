@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 const date = new Date()
 const year = date.getFullYear()
 const month = date.getMonth()
@@ -19,7 +20,6 @@ const month = date.getMonth()
 
 import { reactive, onMounted } from 'vue'
 import router from '@/router'
-import { convertDate } from '@/func/date'
 import { storeToRefs } from 'pinia'
 import { useApiStore } from '@/stores/api/api'
 import { useStateStore } from '@/stores/state'
@@ -63,33 +63,29 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-if="Array.isArray(departmentExpenses) && departmentExpenses.length > 0" class="pt-5">
+  <div v-if="Array.isArray(departmentExpenses) && departmentExpenses.length > 0" class="pt-5 xl:flex xl:flex-wrap">
     <div
       v-for="item in departmentExpenses"
-      class="mb-6 p-2 flex justify-between items-center rounded-lg bg-slate-800"
+      class="p-5 w-full xl:w-4/12"
     >
-      <div
-        class="flex items-center gap-5 cursor-pointer"
-        @click="router.push(`/expenses/department/${item._id}/${item.name}`)"
-      >
-        <div class="w-10 h-10 bg-white/20 rounded-xl flex justify-center items-center">
-          <i class="fa-solid fa-link text-xl text-yellow-400"></i>
+      <div class="p-4 bg-slate-600/70 rounded-xl">
+        <div class="font-extralight capitalize">{{ item.name }}</div>
+        <div class="pt-3 pb-2">
+          <span
+            class="inline-flex items-center rounded-md bg-yellow-400/10 px-2 py-1 text-xs font-medium text-yellow-400 inset-ring inset-ring-yellow-500/20"
+            >shu oyda</span
+          >
         </div>
-        <div>
-          <div class="text-md font-light capitalize text-white">{{ item.name }}</div>
-          <div v-if="item.monthAmount >= 0" class="pt-1 font-medium text-yellow-400">
-            - {{ item.monthAmount.toLocaleString() }}
-            <span class="text-white text-xs font-light">so'm</span>
-          </div>
+        <div class="text-xl">
+          {{ item.monthAmount.toLocaleString() }} <span class="text-sm">sum</span>
+        </div>
+        <div class="pt-5 text-right">
+          <Button @click="router.push(`/expenses/department/${item._id}/${item.name}`)" class="w-30 xl:w-50 bg-yellow-500 hover:bg-yellow-400"
+            >Kirish <i class="fa-solid fa-arrow-right-long"></i
+          ></Button>
         </div>
       </div>
-      <div
-        @click="router.push(`/expenses/department/${item._id}/${item.name}`)"
-        class="text-sm text-[#bec3c8]"
-      >
-        {{ convertDate(item.createdAt) }}
-      </div>
-      <div v-if="user.role === 'admin'">
+      <!-- <div v-if="user.role === 'admin'">
         <AlertDialog>
           <AlertDialogTrigger>
             <i
@@ -126,7 +122,7 @@ onMounted(() => {
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-      </div>
+      </div> -->
     </div>
   </div>
 </template>

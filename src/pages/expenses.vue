@@ -20,7 +20,7 @@ import { storeToRefs } from 'pinia'
 import { useApiStore } from '@/stores/api/api'
 import { useStateStore } from '@/stores/state'
 const api = useApiStore()
-const { departmentExpenses } = storeToRefs(useStateStore())
+const { user, departmentExpenses } = storeToRefs(useStateStore())
 
 const state = ref({
   name: '',
@@ -46,7 +46,7 @@ const add = () => {
   <div class="p-4 text-xl font-medium flex justify-between items-center text-white">
     <div class="text-white">Xarajat, bo'limlari</div>
     <div>
-      <AlertDialog>
+      <AlertDialog v-if="user.role === 'admin'">
         <AlertDialogTrigger>
           <Button class="bg-white text-black hover:bg-white/80 cursor-pointer">Qo'shish</Button>
         </AlertDialogTrigger>

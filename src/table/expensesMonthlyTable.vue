@@ -64,7 +64,7 @@ const { expensesMonthly } = storeToRefs(useStateStore())
                       <span class="pr-3 capitalize">{{ elem.category }}:</span>
                       <span>{{ elem.total.toLocaleString() }} so'm</span>
                     </PopoverTrigger>
-                    <PopoverContent class="w-120 bg-black/50 text-white backdrop-blur border-0">
+                    <PopoverContent class="w-90 h-100 overflow-y-scroll bg-black/50 text-white backdrop-blur border-0">
                       <div class="pb-5 text-center uppercase">{{ elem.category }}</div>
                       <Table>
                         <TableCaption class="text-white/70"
