@@ -26,7 +26,7 @@ const date = [
 
 import { storeToRefs } from 'pinia'
 import { useStateStore } from '@/stores/state'
-const { expensesMonthly } = storeToRefs(useStateStore())
+const { monthly } = storeToRefs(useStateStore())
 </script>
 
 <template>
@@ -39,8 +39,8 @@ const { expensesMonthly } = storeToRefs(useStateStore())
         <TableHead class="text-white"> Sana </TableHead>
       </TableRow>
     </TableHeader>
-    <TableBody v-if="Array.isArray(expensesMonthly.result) && expensesMonthly.result.length > 0">
-      <TableRow v-for="item in expensesMonthly.result" class="hover:bg-white/10 border-b-white/40">
+    <TableBody v-if="Array.isArray(monthly.expensesResult) && monthly.expensesResult.length > 0">
+      <TableRow v-for="item in monthly.expensesResult" class="hover:bg-white/10 border-b-white/40">
         <TableCell>
           <span
             class="my-2 inline-flex items-center rounded-md bg-yellow-400/10 px-2 py-1 text-lg font-medium text-yellow-400 inset-ring inset-ring-yellow-500/20"
@@ -97,7 +97,7 @@ const { expensesMonthly } = storeToRefs(useStateStore())
         <TableCell>
           <span
             class="inline-flex items-center rounded-md bg-blue-400/10 px-2 py-1 font-medium inset-ring inset-ring-blue-400/30"
-            >{{ date[expensesMonthly.month] }}, {{ expensesMonthly.year }}</span
+            >{{ date[monthly.month] }}, {{ monthly.year }}</span
           >
         </TableCell>
       </TableRow>
