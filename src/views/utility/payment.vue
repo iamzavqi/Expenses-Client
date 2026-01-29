@@ -58,12 +58,23 @@ const state = ref({
   year: new Date().getFullYear(),
 })
 
+const mask = (e) => {
+  let value = e.target.value
+  value = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '')
+  value = new Intl.NumberFormat('ru-RU').format(value)
+  state.value.amount = value
+}
+
 const cancel = () => {
   state.value.amount = ''
   state.value.title = ''
   state.value.text = ''
 }
 const add = () => {
+  state.value.amount = +state.value.amount
+    .split('')
+    .filter((e) => e.trim() !== '')
+    .join('')
   api
     .postAxios({
       url: `rentpayment/create/${clientId}`,
@@ -149,7 +160,7 @@ const add = () => {
                   <FormItem class="mt-5">
                     <FormLabel>Summa</FormLabel>
                     <FormControl>
-                      <Input type="number" autocomplete="off" v-model="state.amount" />
+                      <Input type="text" autocomplete="off" v-model="state.amount" @input="mask" />
                     </FormControl>
                   </FormItem>
                 </FormField>
@@ -163,7 +174,7 @@ const add = () => {
               >
               <AlertDialogAction
                 class="cursor-pointer"
-                :disabled="state.amount > 0 && state.title ? false : true"
+                :disabled="state.amount && state.title ? false : true"
                 @click="add"
                 >Davom etish</AlertDialogAction
               >

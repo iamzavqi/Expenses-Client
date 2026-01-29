@@ -31,6 +31,12 @@ const state = reactive({
   amount: '',
 })
 const images = reactive([])
+const mask = (e) => {
+  let value = e.target.value
+  value = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '')
+  value = new Intl.NumberFormat('ru-RU').format(value)
+  state.amount = value
+}
 const handleFiles = (event) => {
   for (let file of event.target.files) {
     state.pictures.push(file)
@@ -48,6 +54,11 @@ const cancel = () => {
   state.amount = ''
 }
 const add = () => {
+  state.amount = +state.amount
+    .split('')
+    .filter((e) => e.trim() !== '')
+    .join('')
+
   formData = new FormData()
   for (let img of state.pictures) {
     formData.append('pictures', img)
@@ -106,7 +117,7 @@ const add = () => {
                 <FormItem class="mt-5">
                   <FormLabel>Narxi</FormLabel>
                   <FormControl>
-                    <Input type="number" autocomplete="off" v-model="state.amount" />
+                    <Input type="text" autocomplete="off" v-model="state.amount" @input="mask" />
                   </FormControl>
                 </FormItem>
               </FormField>

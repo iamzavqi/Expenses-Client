@@ -26,12 +26,23 @@ const state = ref({
   amount: '',
 })
 
+const mask = (e) => {
+  let value = e.target.value
+  value = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '')
+  value = new Intl.NumberFormat('ru-RU').format(value)
+  state.value.amount = value
+}
+
 const cancel = () => {
   state.value.text = ''
   state.value.amount = ''
 }
 
 const add = () => {
+  state.value.amount = +state.value.amount
+    .split('')
+    .filter((e) => e.trim() !== '')
+    .join('')
   api
     .postAxios({
       url: 'rentwithdraw/create',
@@ -65,7 +76,7 @@ const add = () => {
               <FormItem class="mt-5">
                 <FormLabel>Necha pul</FormLabel>
                 <FormControl>
-                  <Input type="number" autocomplete="off" v-model="state.amount" />
+                  <Input type="text" autocomplete="off" v-model="state.amount" @input="mask" />
                 </FormControl>
               </FormItem>
             </FormField>
@@ -87,7 +98,7 @@ const add = () => {
           >
           <AlertDialogAction
             class="cursor-pointer"
-            :disabled="state.amount > 0 && state.text ? false : true"
+            :disabled="state.amount && state.text ? false : true"
             @click="add"
             >Davom etish</AlertDialogAction
           >

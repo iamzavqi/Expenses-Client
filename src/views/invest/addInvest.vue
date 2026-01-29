@@ -15,7 +15,6 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import ListInvest from './list/ListInvest.vue'
 
-
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
@@ -28,11 +27,21 @@ const { id } = useRoute().params
 const name = ref('')
 const state = ref({})
 
+const mask = (e) => {
+  let value = e.target.value
+  value = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '')
+  value = new Intl.NumberFormat('ru-RU').format(value)
+  state.value.amount = value
+}
 const cancel = () => {
   state.value.amount = ''
   state.value.text = ''
 }
 const add = () => {
+  state.value.amount = +state.value.amount
+    .split('')
+    .filter((e) => e.trim() !== '')
+    .join('')
   api
     .postAxios({
       url: `invest/create/${id}`,
@@ -41,8 +50,6 @@ const add = () => {
     .then((res) => {
       oneInvest.value = [res.data.pay, ...oneInvest.value]
     })
-  state.value.amount = ''
-  state.value.text = ''
 }
 onMounted(() => {
   api
@@ -71,7 +78,7 @@ onMounted(() => {
                 <FormItem class="mt-5">
                   <FormLabel>Necha pul</FormLabel>
                   <FormControl>
-                    <Input type="number" autocomplete="off" v-model="state.amount" />
+                    <Input type="text" autocomplete="off" v-model="state.amount" @input="mask" />
                   </FormControl>
                 </FormItem>
               </FormField>
