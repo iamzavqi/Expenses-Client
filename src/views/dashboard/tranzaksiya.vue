@@ -18,7 +18,7 @@ import { useApiStore } from '@/stores/api/api'
 import { useUrlStore } from '@/stores/api/url'
 import { useStateStore } from '@/stores/state'
 const api = useApiStore()
-const { urlImg } = storeToRefs(useUrlStore())
+const { url } = storeToRefs(useUrlStore())
 const { expenses } = storeToRefs(useStateStore())
 
 const limit = ref(5)
@@ -27,16 +27,18 @@ const finished = ref(false)
 const stateImage = ref('')
 const showImg = (val) => (stateImage.value = val)
 
-const moreExpenses = ()=> {
+const moreExpenses = () => {
   loading.value = true
   limit.value += 5
-  api.getAxios({
-    url: `expenses/getAll?limit=${limit.value}`
-  }).then(res => {
-    expenses.value = [...res.data]
-    loading.value = false
-    finished.value = limit.value > expenses.value.length
-  })
+  api
+    .getAxios({
+      url: `expenses/getAll?limit=${limit.value}`,
+    })
+    .then((res) => {
+      expenses.value = [...res.data]
+      loading.value = false
+      finished.value = limit.value > expenses.value.length
+    })
 }
 
 onMounted(() => {
@@ -61,12 +63,12 @@ onMounted(() => {
         <Dialog v-if="item.picture.length > 0">
           <DialogTrigger>
             <div
-              @click="showImg(`${urlImg}/static/${item.picture[0]}`)"
+              @click="showImg(`${url}/image/${item.picture[0]}`)"
               class="w-10 h-10 rounded-xl flex justify-center items-center overflow-hidden"
             >
               <img
                 class="w-full h-full object-cover"
-                :src="`${urlImg}/static/${item.picture[0]}`"
+                :src="`${url}/image/${item.picture[0]}`"
                 alt="image"
               /></div
           ></DialogTrigger>
@@ -82,9 +84,9 @@ onMounted(() => {
                 <div class="pb-2 flex gap-3">
                   <img
                     v-for="elem in item.picture"
-                    @click="showImg(`${urlImg}/static/${elem}`)"
+                    @click="showImg(`${url}/image/${elem}`)"
                     class="w-15 h-15 object-cover rounded-xl"
-                    :src="`${urlImg}/static/${elem}`"
+                    :src="`${url}/image/${elem}`"
                     alt="image"
                   />
                 </div>
@@ -109,11 +111,14 @@ onMounted(() => {
       <div class="text-sm text-[#bec3c8]">{{ convertDate(item.createdAt) }}</div>
     </div>
     <div class="mb-5 text-center">
-      <Button v-if="finished" class="bg-pink-500 hover:bg-pink-400 cursor-pointer">
-        tugadi
-      </Button>
-      <Button v-else @click="moreExpenses()" :disabled="loading" class="bg-violet-500 hover:bg-violet-400 cursor-pointer">
-        <Spinner v-if="loading"/>
+      <Button v-if="finished" class="bg-pink-500 hover:bg-pink-400 cursor-pointer"> tugadi </Button>
+      <Button
+        v-else
+        @click="moreExpenses()"
+        :disabled="loading"
+        class="bg-violet-500 hover:bg-violet-400 cursor-pointer"
+      >
+        <Spinner v-if="loading" />
         yana
       </Button>
     </div>

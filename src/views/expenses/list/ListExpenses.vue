@@ -35,7 +35,7 @@ const { categoryId } = useRoute().params
 
 const api = useApiStore()
 const { user, expenses } = storeToRefs(useStateStore())
-const { urlImg } = storeToRefs(useUrlStore())
+const { url } = storeToRefs(useUrlStore())
 
 const limit = ref(5)
 const loading = ref(false)
@@ -114,12 +114,12 @@ onMounted(() => {
         <Dialog v-if="item.picture.length > 0">
           <DialogTrigger>
             <div
-              @click="showImg(`${urlImg}/static/${item.picture[0]}`)"
+              @click="showImg(`${url}/image/${item.picture[0]}`)"
               class="w-10 h-10 rounded-xl flex justify-center items-center overflow-hidden"
             >
               <img
                 class="w-full h-full object-cover"
-                :src="`${urlImg}/static/${item.picture[0]}`"
+                :src="`${url}/image/${item.picture[0]}`"
                 alt="image"
               /></div
           ></DialogTrigger>
@@ -135,9 +135,9 @@ onMounted(() => {
                 <div class="pb-2 flex gap-3">
                   <img
                     v-for="elem in item.picture"
-                    @click="showImg(`${urlImg}/static/${elem}`)"
+                    @click="showImg(`${url}/image/${elem}`)"
                     class="w-15 h-15 object-cover rounded-xl"
-                    :src="`${urlImg}/static/${elem}`"
+                    :src="`${url}/image/${elem}`"
                     alt="image"
                   />
                 </div>
