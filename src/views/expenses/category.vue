@@ -14,7 +14,10 @@ import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/for
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import ListExpenses from './list/ListExpenses.vue'
+import { Calendar } from '@/components/ui/calendar'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+
+import ExpensesTable from '@/table/expensesTable.vue'
 
 import { reactive } from 'vue'
 import { useRoute } from 'vue-router'
@@ -29,6 +32,7 @@ const state = reactive({
   body: '',
   pictures: [],
   amount: '',
+  date: '',
 })
 const images = reactive([])
 const mask = (e) => {
@@ -68,7 +72,7 @@ const add = () => {
   formData.append('amount', state.amount)
   api
     .postFormData({
-      url: `expenses/create/${categoryId}`,
+      url: `expenses/create/${categoryId}?day=${state.date.day}&month=${state.date.month}&year=${state.date.year}`,
       data: formData,
     })
     .then((res) => {
@@ -78,6 +82,7 @@ const add = () => {
   state.body = ''
   state.pictures = []
   state.amount = ''
+  state.date = ''
   formData.delete('title')
   formData.delete('body')
   formData.delete('amount')
@@ -105,11 +110,35 @@ const add = () => {
                   </FormControl>
                 </FormItem>
               </FormField>
-              <FormField name="body">
+              <FormField name="date">
                 <FormItem class="mt-5">
                   <FormLabel>To'liqroq ma'lumot</FormLabel>
                   <FormControl>
                     <Input type="text" autocomplete="off" v-model="state.body" />
+                  </FormControl>
+                </FormItem>
+              </FormField>
+              <FormField name="date">
+                <FormItem class="mt-5">
+                  <FormLabel>Sanani tanlang</FormLabel>
+                  <FormControl>
+                    <div class="flex items-center gap-5">
+                      <div class="text-lg">{{ state.date }}</div>
+                      <div>
+                        <Popover>
+                          <PopoverTrigger>
+                            <div>
+                              <Button class="bg-violet-600"
+                                >Date <i class="fa-solid fa-calendar-days text-xl"></i
+                              ></Button>
+                            </div>
+                          </PopoverTrigger>
+                          <PopoverContent class="bg-white/30 border-0 backdrop-blur-lg">
+                            <Calendar v-model="state.date" />
+                          </PopoverContent>
+                        </Popover>
+                      </div>
+                    </div>
                   </FormControl>
                 </FormItem>
               </FormField>
@@ -163,7 +192,7 @@ const add = () => {
       </AlertDialog>
     </div>
   </div>
-  <ListExpenses />
+  <ExpensesTable />
 </template>
 
 <style></style>

@@ -56,7 +56,6 @@ const add = () => {
     })
     .then((res) => {
       monthly.value = { ...res.data }
-      console.log(res.data)
       loading.value = false
       if (monthly.value.expensesResult.length > 0) {
         for (let el of monthly.value.expensesResult) {

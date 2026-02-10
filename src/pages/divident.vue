@@ -16,38 +16,49 @@ import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import dividentTable from '@/table/dividentTable.vue'
 
-
-
 import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useApiStore } from '@/stores/api/api'
 import { useStateStore } from '@/stores/state'
 const api = useApiStore()
+const { dividentList } = storeToRefs(useStateStore())
 
 const state = ref({
   text: '',
   date: '',
-  amount: 0
+  amount: 0,
 })
 
-const cancel = () => {
-  state.value.name = ''
+const mask = (e) => {
+  let value = e.target.value
+  value = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '')
+  value = new Intl.NumberFormat('ru-RU').format(value)
+  state.value.amount = value
 }
+
 const add = () => {
-  const date = new Date(Date.UTC(state.value.date.year, state.value.date.month - 1, state.value.date.day));
-  api.postAxios({
-    url: 'divident/create',
-    data: {
-      text: state.value.text,
-      date: date,
-      amount: state.value.amount
-    }
-  }).then((res) => {
-    state.value.text = ''
-    state.value.amount = 0
-    state.value.date = ''
-    console.log(res.data);
-  })
+  state.value.amount = +state.value.amount
+    .split('')
+    .filter((e) => e.trim() !== '')
+    .join('')
+  const date = new Date(
+    Date.UTC(state.value.date.year, state.value.date.month - 1, state.value.date.day),
+  )
+  api
+    .postAxios({
+      url: 'divident/create',
+      data: {
+        text: state.value.text,
+        date: date,
+        amount: state.value.amount,
+      },
+    })
+    .then((res) => {
+      state.value.text = ''
+      state.value.amount = 0
+      state.value.date = ''
+      dividentList.value = [res.data, ...dividentList.value]
+    })
 }
 </script>
 
@@ -62,13 +73,13 @@ const add = () => {
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Investitsiya uchun bo'lim</AlertDialogTitle>
+              <AlertDialogTitle>Divient olingani haqida</AlertDialogTitle>
               <AlertDialogDescription>
                 <FormField name="amount">
                   <FormItem class="mt-5">
                     <FormLabel>Necha pul</FormLabel>
                     <FormControl>
-                      <Input type="number" autocomplete="off" v-model="state.amount" />
+                      <Input type="text" autocomplete="off" v-model="state.amount" @input="mask" />
                     </FormControl>
                   </FormItem>
                 </FormField>
@@ -93,12 +104,11 @@ const add = () => {
             <AlertDialogFooter>
               <AlertDialogCancel
                 class="bg-red-500 text-white hover:bg-red-400 hover:text-white cursor-pointer"
-                @click="cancel"
                 >Bekor qilish</AlertDialogCancel
               >
               <AlertDialogAction
                 class="cursor-pointer"
-                :disabled="state.text && state.amount > 0 && state.date.day ? false : true"
+                :disabled="state.text && state.amount && state.date.day ? false : true"
                 @click="add"
                 >Davom etish</AlertDialogAction
               >

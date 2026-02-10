@@ -2,8 +2,8 @@
 import Hero from '@/components/layout/hero.vue';
 import Balans from '@/views/dashboard/balans.vue'
 import DashMain from '@/views/dashboard/dashMain.vue'
-import Tranzaksiya from '@/views/dashboard/tranzaksiya.vue';
 import ExpensesMontly from '@/views/dashboard/expensesMontly.vue';
+import TranzactionsTable from '@/table/tranzactionsTable.vue';
 </script>
 
 <template>
@@ -15,7 +15,7 @@ import ExpensesMontly from '@/views/dashboard/expensesMontly.vue';
     <!-- body -->
     <DashMain />
     <ExpensesMontly />
-    <Tranzaksiya />
+    <TranzactionsTable />
   </div>
 </template>
 

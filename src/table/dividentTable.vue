@@ -94,7 +94,7 @@ onMounted(() => {
             </PopoverTrigger>
             <PopoverContent class="bg-black/40 text-white backdrop-blur border-white/30">
               <div>
-                <div class="text-xs">
+                <div>
                   {{ item.text }}
                 </div>
               </div>
