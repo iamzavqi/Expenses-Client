@@ -340,12 +340,12 @@ onMounted(() => {
     </TableBody>
   </Table>
   <div class="mt-10 text-center">
-    <Button v-if="finished" class="bg-pink-500 hover:bg-pink-400 cursor-pointer"> tugadi </Button>
+    <Button v-if="finished" class="bg-white/40 text-black hover:bg-white/60"> tugadi </Button>
     <Button
       v-else
       @click="moreExpenses()"
       :disabled="loading"
-      class="bg-violet-500 hover:bg-violet-400 cursor-pointer"
+      class="bg-white hover:bg-white/80 text-black cursor-pointer"
     >
       <Spinner v-if="loading" />
       yana

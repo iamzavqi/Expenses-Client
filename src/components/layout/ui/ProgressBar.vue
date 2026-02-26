@@ -61,7 +61,7 @@ watch(
           :r="radius"
           :cx="80"
           :cy="80"
-          stroke="#A684FF"
+          stroke="#ffffff"
           stroke-width="15"
           fill="transparent"
           stroke-linecap="round"

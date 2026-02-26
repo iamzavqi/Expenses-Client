@@ -36,7 +36,7 @@ const isActiveRoute = (path) => {
 
 <template>
   <div
-    class="sidebar w-[95%] py-4 fixed bottom-0 left-1/2 -translate-x-1/2 z-10 rounded-full bg-white/20 backdrop-blur-xs"
+    class="sidebar w-[95%] py-4 fixed bottom-0 left-1/2 -translate-x-1/2 z-10 rounded-full bg-white/10 backdrop-blur-xs"
   >
     <ul class="flex justify-around items-center">
       <li v-for="(route, index) in routes" :key="index">
@@ -60,18 +60,18 @@ const isActiveRoute = (path) => {
 
 .sidebar ul li {
   i {
-    color: #d3d3d3;
+    color: #ffffff;
   }
   span {
-    color: #d3d3d3;
+    color: #ffffff;
   }
 }
 .sidebar ul li .active {
   i {
-    color: oklch(60.6% 0.25 292.717);
+    color: oklch(77.628% 0.00009 271.152);
   }
   span {
-    color: oklch(60.6% 0.25 292.717);
+    color: oklch(100% 0.00011 271.152);
   }
 }
 </style>

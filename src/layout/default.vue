@@ -5,7 +5,7 @@ import NavigationBar from '@/components/layout/navigationBar.vue'
 </script>
 
 <template>
-  <div class="main min-h-screen text-white">
+  <div class=" min-h-screen text-white bg-linear-to-tr from-black to-slate-600">
     <div class="max-w-[1920px m-auto flex">
       <div class="w-[130px] h-screen p-3 sticky top-0 overflow-hidden hidden sm:block">
         <Sidebar />
@@ -21,12 +21,6 @@ import NavigationBar from '@/components/layout/navigationBar.vue'
 </template>
 
 <style>
-.main {
-  background-image: url('../assets/image/test-1.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-}
 
 @media (width >= 40rem) {
   .route {

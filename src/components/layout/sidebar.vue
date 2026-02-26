@@ -66,12 +66,12 @@ const isActiveRoute = (path) => {
 
 .sidebar ul li {
   i {
-    color: #d3d3d3;
+    color: #ffffff;
   }
 }
 .sidebar ul li .active {
   i {
-    color: oklch(60.6% 0.25 292.717);
+    color: oklch(77.628% 0.00009 271.152);
   }
 }
 </style>

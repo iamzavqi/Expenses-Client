@@ -20,22 +20,21 @@ const LogOut = () => {
   <div v-if="user.fName" class="mobile p-1">
     <div class="flex justify-between items-center">
       <div class="text-lg">
-        Hey, <span class="font-bold capitalize">{{ user.fName }} </span>
-        <span class="text-2xl">👋</span>
+        Hello, <span class="font-bold capitalize">{{ user.fName }} </span>
       </div>
       <Popover>
         <PopoverTrigger>
           <div
-            class="w-12 h-12 flex justify-center items-center rounded-full cursor-pointer text-white bg-violet-500"
+            class="w-12 h-12 flex justify-center items-center rounded-full cursor-pointer text-black bg-white"
           >
-            <span class="uppercase">{{ user.fName[0] }}{{ user.lName[0] }}</span>
+            <span class="text-xl font-medium uppercase">{{ user.fName[0] }}{{ user.lName[0] }}</span>
           </div>
         </PopoverTrigger>
         <PopoverContent class="bg-black/40 text-white backdrop-blur border-white/30">
           <div>
             <div class="pb-2 text-center capitalize">{{ user.fName }}</div>
             <div
-              class="w-12 h-12 m-auto mb-2 rounded-full flex justify-center items-center text-xl font-semibold capitalize text-white bg-violet-500"
+              class="w-12 h-12 m-auto mb-2 rounded-full flex justify-center items-center text-xl font-semibold capitalize text-black bg-white"
             >
               {{ user.fName[0] }}
             </div>

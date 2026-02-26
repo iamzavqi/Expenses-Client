@@ -48,12 +48,12 @@ const date = [
 ]
 
 const deleteItem = (id) => {
-  alert('Bu funksional hozircha o\'chirilgan')
-  /* api.deleteAxios({
+  api.deleteAxios({
     url: `rentpayment/${id}`
   }).then(res => {
-    ListRentPayment.value = ListRentPayment.value.filter(e => e._id !== id)
-  }) */
+    console.log(res.data);
+    ListRentPayment.value = ListRentPayment.value.filter(e => e._id !== res.data._id)
+  })
 }
 
 onMounted(() => {
