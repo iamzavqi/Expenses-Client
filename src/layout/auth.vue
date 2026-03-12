@@ -31,11 +31,11 @@ const add = () => {
 </script>
 
 <template>
-  <div class="h-screen flex justify-center items-center">
-    <div class="bg-white dark:bg-black w-[350px] rounded-lg border p-8 shadow">
+  <div class="h-screen bg-gray-900 flex justify-center items-center">
+    <div class="bg-white dark:bg-black w-[350px] rounded-lg  p-8 shadow">
       <div class="pb-6 flex justify-center">
         <div>
-          <div class="text-2xl font-medium">Authorization</div>
+          <div class="text-2xl font-medium">Kirish</div>
         </div>
       </div>
       <form @submit.prevent="add">
@@ -60,8 +60,8 @@ const add = () => {
                   v-model="state.password"
                 />
                 <div @click="toggle = !toggle" class="absolute right-3 top-1 cursor-pointer">
-                  <img v-if="!toggle" class="w-6" src="../assets/image/icon/eye.png" alt="" />
-                  <img v-if="toggle" class="w-6" src="../assets/image/icon/eye-slash.png" alt="" />
+                  <img v-if="!toggle" class="w-6" src="../assets/icons/eye.png" alt="" />
+                  <img v-if="toggle" class="w-6" src="../assets/icons/eye-slash.png" alt="" />
                 </div>
               </div>
             </FormControl>

@@ -6,7 +6,7 @@ import NavigationBar from '@/components/layout/navigationBar.vue'
 
 <template>
   <div class=" min-h-screen text-white bg-linear-to-tr from-black to-slate-600">
-    <div class="max-w-[1920px m-auto flex">
+    <div class=" m-auto flex">
       <div class="w-[130px] h-screen p-3 sticky top-0 overflow-hidden hidden sm:block">
         <Sidebar />
       </div>

@@ -1,7 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
-import ProgressBar from '@/components/layout/ui/ProgressBar.vue'
 const date = new Date()
 const year = date.getFullYear()
 const month = date.getMonth()
@@ -22,13 +21,6 @@ onMounted(() => {
       money.value = res.data
       balans.value.thisMonthExpenses = res.data.chiqim
       balans.value.thisMonth = month
-    })
-  api
-    .getAxios({
-      url: 'report/percent',
-    })
-    .then((res) => {
-      data.value = res.data
     })
 })
 </script>
@@ -55,14 +47,6 @@ onMounted(() => {
         <div class="text-xl font-medium">
           {{ money.chiqim.toLocaleString() }} <span class="text-sm font-light">so'm</span>
         </div>
-      </div>
-    </div>
-    <div class="w-full p-2 lg:w-4/12">
-      <div v-if="data >= 0" class="h-full rounded-2xl bg-white/20 backdrop-blur-xs">
-        <ProgressBar :progress="data" />
-      </div>
-      <div v-else class="h-full rounded-2xl bg-white/20 backdrop-blur-xs">
-        <ProgressBar :progress="0" />
       </div>
     </div>
   </div>
