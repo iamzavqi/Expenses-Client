@@ -58,6 +58,7 @@ export const useApiStore = defineStore('api', () => {
   }
 
   const postAxios = (payload) => {
+    console.log(payload)
     return axios
       .post(`${url.value}/${payload.url}`, payload.data, {
         headers: { Authorization: `Bearer ${tokenStore.token}` },

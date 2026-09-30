@@ -13,9 +13,11 @@ import {
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { Calendar } from '@/components/ui/calendar'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import ListInvest from './list/ListInvest.vue'
 
-import { ref, onMounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useApiStore } from '@/stores/api/api'
@@ -25,27 +27,33 @@ const { oneInvest } = storeToRefs(useStateStore())
 
 const { id } = useRoute().params
 const name = ref('')
-const state = ref({})
+const state = reactive({
+  amount: '',
+  text: '',
+  date: '',
+})
 
 const mask = (e) => {
   let value = e.target.value
   value = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '')
   value = new Intl.NumberFormat('ru-RU').format(value)
-  state.value.amount = value
+  state.amount = value
 }
 const cancel = () => {
-  state.value.amount = ''
-  state.value.text = ''
+  state.amount = ''
+  state.text = ''
+  state.date = ''
 }
 const add = () => {
-  state.value.amount = +state.value.amount
+  console.log(state.date)
+  state.amount = +state.amount
     .split('')
     .filter((e) => e.trim() !== '')
     .join('')
   api
     .postAxios({
-      url: `invest/create/${id}`,
-      data: { ...state.value },
+      url: `invest/create/${id}?day=${state.date.day}&month=${state.date.month}&year=${state.date.year}`,
+      data: { ...state },
     })
     .then((res) => {
       oneInvest.value = [res.data.pay, ...oneInvest.value]
@@ -87,6 +95,30 @@ onMounted(() => {
                   <FormLabel>Ma'lumot</FormLabel>
                   <FormControl>
                     <Input type="text" autocomplete="off" v-model="state.text" />
+                  </FormControl>
+                </FormItem>
+              </FormField>
+              <FormField name="date">
+                <FormItem class="mt-5">
+                  <FormLabel>Sanani tanlang</FormLabel>
+                  <FormControl>
+                    <div class="flex items-center gap-5">
+                      <div class="text-lg">{{ state.date }}</div>
+                      <div>
+                        <Popover>
+                          <PopoverTrigger>
+                            <div>
+                              <Button class="bg-violet-600"
+                                >Date <i class="fa-solid fa-calendar-days text-xl"></i
+                              ></Button>
+                            </div>
+                          </PopoverTrigger>
+                          <PopoverContent class="bg-white/30 border-0 backdrop-blur-lg">
+                            <Calendar v-model="state.date" />
+                          </PopoverContent>
+                        </Popover>
+                      </div>
+                    </div>
                   </FormControl>
                 </FormItem>
               </FormField>

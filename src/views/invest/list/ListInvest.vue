@@ -11,9 +11,12 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Calendar } from '@/components/ui/calendar'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 
-import { reactive, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { convertDate } from '@/func/date'
 import { storeToRefs } from 'pinia'
@@ -24,20 +27,21 @@ const { id } = useRoute().params
 const api = useApiStore()
 const { oneInvest } = storeToRefs(useStateStore())
 
-const state = reactive({
+const state = ref({
   text: '',
   amount: '',
+  date: ''
 })
-const parse = (text, amount) => {
-  state.text = text
-  state.amount = amount
+const parse = (text, amount, date) => {
+  state.value.text = text
+  state.value.amount = amount
 }
 
 const update = (payId) => {
   api
     .patchAxios({
-      url: `invest/${id}/${payId}`,
-      data: state,
+      url: `invest/${id}/${payId}?day=${state.value.date.day}&month=${state.value.date.month}&year=${state.value.date.year}`,
+      data: state.value,
     })
     .then((res) => {
       oneInvest.value = oneInvest.value.map((e) => {
@@ -82,12 +86,12 @@ onMounted(() => {
           </div>
         </div>
       </div>
-      <div class="text-sm text-[#bec3c8]">{{ convertDate(item.createdAt) }}</div>
+      <div class="text-sm text-[#bec3c8]">{{ convertDate(item.date, 1) }}</div>
       <div>
         <AlertDialog>
           <AlertDialogTrigger>
             <i
-              @click="parse(item.text, item.amount)"
+              @click="parse(item.text, item.amount, item.date)"
               class="fa-solid fa-pen-to-square text-xl text-white cursor-pointer"
             ></i>
           </AlertDialogTrigger>
@@ -111,6 +115,30 @@ onMounted(() => {
                     </FormControl>
                   </FormItem>
                 </FormField>
+                 <FormField name="date">
+                <FormItem class="mt-5">
+                  <FormLabel>Sanani tanlang</FormLabel>
+                  <FormControl>
+                    <div class="flex items-center gap-5">
+                      <div class="text-lg">{{ state.date }}</div>
+                      <div>
+                        <Popover>
+                          <PopoverTrigger>
+                            <div>
+                              <Button class="bg-violet-600"
+                                >Date <i class="fa-solid fa-calendar-days text-xl"></i
+                              ></Button>
+                            </div>
+                          </PopoverTrigger>
+                          <PopoverContent class="bg-white/30 border-0 backdrop-blur-lg">
+                            <Calendar v-model="state.date" />
+                          </PopoverContent>
+                        </Popover>
+                      </div>
+                    </div>
+                  </FormControl>
+                </FormItem>
+              </FormField>
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
