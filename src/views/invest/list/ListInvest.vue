@@ -86,7 +86,8 @@ onMounted(() => {
           </div>
         </div>
       </div>
-      <div class="text-sm text-[#bec3c8]">{{ convertDate(item.date, 1) }}</div>
+      <div v-if="item.date" class="text-sm text-[#bec3c8]">{{ convertDate(item.date, 1) }}</div>
+      <div v-else class="text-sm text-[#bec3c8]">{{ convertDate(item.createdAt, 1) }}</div>
       <div>
         <AlertDialog>
           <AlertDialogTrigger>
